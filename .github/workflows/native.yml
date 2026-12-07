@@ -1,0 +1,26 @@
+name: native
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  arm64:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libglib2.0-dev-bin gettext pkg-config
+          pipx install meson==1.8.2
+          pipx install ninja==1.11.1.4
+      - name: Build engine
+        run: |
+          export ANDROID_NDK_HOME="$ANDROID_NDK_LATEST_HOME"
+          cat "$ANDROID_NDK_HOME/source.properties"
+          native/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: krepi-engine-arm64
+          path: build/jniLibs
+          if-no-files-found: error
