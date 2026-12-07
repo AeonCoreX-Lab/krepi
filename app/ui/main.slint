@@ -1,0 +1,43 @@
+export component MainWindow inherits Window {
+    in property <string> input-info: "no input yet";
+    property <float> zoom: 0.3;
+    property <length> pan-x: 16px;
+    property <length> pan-y: 64px;
+    property <float> start-zoom;
+    property <float> anchor-x;
+    property <float> anchor-y;
+    background: #202124;
+
+    ScaleRotateGestureHandler {
+        started => {
+            root.start-zoom = root.zoom;
+            root.anchor-x = (self.center.x - root.pan-x) / 1px / root.zoom;
+            root.anchor-y = (self.center.y - root.pan-y) / 1px / root.zoom;
+        }
+        updated => {
+            root.zoom = clamp(root.start-zoom * self.scale, 0.05, 32.0);
+            root.pan-x = self.center.x - root.anchor-x * root.zoom * 1px;
+            root.pan-y = self.center.y - root.anchor-y * root.zoom * 1px;
+        }
+        Rectangle {
+            clip: true;
+            Rectangle {
+                x: root.pan-x;
+                y: root.pan-y;
+                width: 1024px * root.zoom;
+                height: 768px * root.zoom;
+                background: white;
+            }
+        }
+    }
+
+    Rectangle {
+        y: parent.height - self.height;
+        height: 56px;
+        background: #303134;
+        Text {
+            text: "\{round(root.zoom * 100)}%  |  \{root.input-info}";
+            color: white;
+        }
+    }
+}

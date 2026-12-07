@@ -1,4 +1,7 @@
 build/
 target/
+vendor/
 *.apk
 *.jks
+.gradle/
+android/app/src/main/jniLibs/

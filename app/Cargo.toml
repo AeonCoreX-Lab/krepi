@@ -1,0 +1,19 @@
+[package]
+name = "krepi"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "GPL-3.0-or-later"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+slint = { version = "=1.19.1", features = ["backend-android-activity-06"] }
+i-slint-backend-android-activity = { version = "=1.19.1", default-features = false }
+
+[build-dependencies]
+slint-build = "=1.19.1"
+
+[patch.crates-io]
+i-slint-backend-android-activity = { path = "../vendor/i-slint-backend-android-activity" }
